@@ -1,15 +1,12 @@
-nums = [1,1,1,2,2,3]
-k = 2
-dict = {} 
-for i, num in enumerate(nums): 
-    if num not in dict:
-        dict[num] = 1
+height = [1,8,6,2,5,4,8,3,7]
+left, right = 0, len(height) - 1
+ans = min(height[left], height[right])*(right-left)
+while left < right:
+    if height[left] < height[right]:
+        ans = max(ans, min(height[left+1], height[right])*(right-left-1))
+        left += 1
     else:
-        dict[num] += 1
-print(dict)
-items = dict.items()
-print(items)
-sorted_items = sorted(items, key=lambda x: x[1], reverse=True)
-print(sorted_items)
-top_k = [item[0] for item in sorted_items[:k]]
-print(top_k)
+        ans = max(ans, min(height[left], height[right-1])*(right-left-1))
+        right -= 1
+print(ans)
+    
